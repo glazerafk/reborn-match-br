@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+database/data/
+database/backups/
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.pid
+.claude/
+.vscode/
+Thumbs.db

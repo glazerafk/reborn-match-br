@@ -1,0 +1,21 @@
+{
+  "name": "reborn-match-br",
+  "version": "1.0.0",
+  "description": "Competitive 5v5 matchmaking for the Brazilian CS Reborn community",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node backend/src/index.js",
+    "test": "node --test \"tests/*.test.js\"",
+    "simulate": "node tests/simulation.js",
+    "demo": "node tests/simulation.js --serve",
+    "owner": "node scripts/make-owner.js",
+    "backup": "node scripts/backup.js",
+    "check:privacy": "node scripts/check-privacy.js"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  }
+}

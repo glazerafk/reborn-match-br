@@ -1,0 +1,37 @@
+# Publishes only the frontend/ folder. Run it from Actions > Publish site > Run workflow.
+name: Publish site
+on:
+  workflow_dispatch:
+    inputs:
+      api_url:
+        description: Public backend address, e.g. https://api.example.com
+        required: true
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set the API address
+        env:
+          API_URL: ${{ inputs.api_url }}
+        run: |
+          API_URL="${API_URL%/}"
+          if ! printf '%s' "$API_URL" | grep -Eq '^https://[A-Za-z0-9.-]+$'; then
+            echo "Use an https:// address without a path."; exit 1
+          fi
+          printf "window.REBORN_MATCH_CONFIG = { apiUrl: '%s' };\n" "$API_URL" > frontend/config.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend
+      - id: deploy
+        uses: actions/deploy-pages@v4
