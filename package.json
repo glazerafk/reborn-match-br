@@ -1,7 +1,7 @@
 {
   "name": "reborn-match-br",
   "version": "1.0.0",
-  "description": "Competitive 5v5 matchmaking for the Brazilian CS Reborn community",
+  "description": "Competitive 5v5 matchmaking for the South American CS Reborn community",
   "private": true,
   "type": "module",
   "license": "MIT",

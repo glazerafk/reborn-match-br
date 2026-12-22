@@ -44,7 +44,7 @@ export const home = async () => {
     const o = state.overview;
     live.replaceChildren(sectionHead('Matches in progress', h('a', { class: 'small', href: '#/matches' }, 'See all')),
       ...(o.live.length ? o.live.map(matchRow) : [empty('No matches right now. The next one starts when ten players join the queue.')]));
-    top.replaceChildren(sectionHead('Brazilian ranking', h('a', { class: 'small', href: '#/ranking' }, 'Full ranking')),
+    top.replaceChildren(sectionHead('South American ranking', h('a', { class: 'small', href: '#/ranking' }, 'Full ranking')),
       o.ranking.length ? h('div', { class: 'top-list' }, o.ranking.map((p) => h('a', { href: `#/player/${encodeURIComponent(p.nickname)}` },
         h('b', {}, p.position), h('span', { class: 'player' }, avatar(p.avatar), h('span', {}, p.nickname)), h('span', { class: 'num' }, p.elo)))) : empty('The ranking appears after the first match.'));
     news.replaceChildren(sectionHead('News'), ...(o.news.length ? o.news.map((n) => h('article', {}, h('h3', {}, n.title), h('p', { class: 'muted' }, n.body), h('span', { class: 'muted small' }, `${n.author ?? 'Staff'}, ${date(n.createdAt)}`))) : [empty('No news published.')]));

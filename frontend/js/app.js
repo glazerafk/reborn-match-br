@@ -31,7 +31,7 @@ async function route() {
   watchMatch(null);
   drawTop();
   const found = ROUTES.find(([pattern]) => pattern.test(path));
-  document.title = found ? `${found[2]} · Reborn Match BR` : 'Reborn Match BR';
+  document.title = found ? `${found[2]} · Reborn Match SA` : 'Reborn Match SA';
   if (!found) { root.replaceChildren(empty('This page does not exist.', h('a', { class: 'btn', href: '#/' }, 'Go to home'))); return; }
   const [pattern, page, , restricted] = found;
   if (restricted && !state.me) {
@@ -58,7 +58,7 @@ function brand() {
     p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', color); p.setAttribute('stroke-width', '3.6');
     svg.append(p);
   }
-  return h('a', { class: 'brand', href: '#/' }, svg, h('span', {}, 'Reborn Match ', h('b', {}, 'BR')));
+  return h('a', { class: 'brand', href: '#/' }, svg, h('span', {}, 'Reborn Match ', h('b', {}, 'SA')));
 }
 
 function drawTop() {

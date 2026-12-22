@@ -8,7 +8,7 @@ Daily backup at 5 am, run once from the project folder:
 
 ```powershell
 $action = New-ScheduledTaskAction -Execute (Get-Command node).Source -Argument 'scripts\backup.js' -WorkingDirectory $PWD.Path
-Register-ScheduledTask -TaskName 'Reborn Match BR - backup' -Action $action -Trigger (New-ScheduledTaskTrigger -Daily -At 5am)
+Register-ScheduledTask -TaskName 'Reborn Match SA - backup' -Action $action -Trigger (New-ScheduledTaskTrigger -Daily -At 5am)
 ```
 
 ## Restore

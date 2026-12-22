@@ -1,6 +1,6 @@
 <# :
 @echo off
-rem Reborn Match BR: one script for everything. Double-click it, or run: reborn.cmd help
+rem Reborn Match SA: one script for everything. Double-click it, or run: reborn.cmd help
 setlocal
 set "REBORN_SELF=%~f0"
 set "REBORN_ROOT=%~dp0"
@@ -163,7 +163,7 @@ function Publish-Repository($url) {
     if (git ls-files .env database/data database/backups) { throw 'Private files are staged. Nothing was sent.' }
     git diff --cached --quiet
     if ($LASTEXITCODE) {
-        Invoke-Git commit -q -m 'Update Reborn Match BR'
+        Invoke-Git commit -q -m 'Update Reborn Match SA'
     }
     Write-Host "`nDestination: $url" -ForegroundColor Yellow
     if (-not (Test-Yes 'Send the project to this repository?')) { return }
@@ -219,7 +219,7 @@ if ($args.Count) {
 $menu = 'start', 'stop', 'owner', 'online', 'publish', 'demo', 'test', 'backup', 'game'
 $labels = 'Start and open the site', 'Stop', 'Make an account the owner', 'Go online (Cloudflare)', 'Send to GitHub', 'Playable demo', 'Run tests', 'Back up the database', 'Open the game server on this PC'
 while ($true) {
-    Write-Host "`nREBORN MATCH BR" -ForegroundColor Green
+    Write-Host "`nREBORN MATCH SA" -ForegroundColor Green
     for ($i = 0; $i -lt $menu.Count; $i++) { Write-Host "  $($i + 1). $($labels[$i])" }
     Write-Host '  0. Exit'
     $choice = Read-Host 'Choose'

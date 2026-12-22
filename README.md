@@ -1,4 +1,4 @@
-# Reborn Match BR
+# Reborn Match SA
 
 Competitive 5v5 matchmaking for the South American CS Reborn community: Elo queue, ready check, map vote, results, ranking, reports, disputes and administration.
 

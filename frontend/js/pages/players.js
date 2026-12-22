@@ -21,7 +21,7 @@ export const ranking = async () => {
   } });
   const ranks = state.meta?.ranks ?? [];
   return {
-    node: h('div', { class: 'stack' }, h('h1', {}, 'Brazilian ranking'), h('div', { class: 'split' }, h('div', { class: 'stack tight' }, search, list),
+    node: h('div', { class: 'stack' }, h('h1', {}, 'South American ranking'), h('div', { class: 'split' }, h('div', { class: 'stack tight' }, search, list),
       h('aside', { class: 'panel' }, h('h2', {}, 'Ranks'), h('div', { class: 'ladder' }, [...ranks].reverse().map((r) => h('div', {}, rank({ ...r, level: ranks.indexOf(r) + 1 }), h('span', { class: 'num muted' }, `${r.min}+`)))),
         h('p', { class: 'muted small' }, 'Everyone starts at 1000 Elo. Your first five matches count as placement.')))),
     update: (type) => { if (type === 'overview' && !query) load().catch(() => {}); },
@@ -70,7 +70,7 @@ export const profile = async ({ params: [nickname] }) => {
     h('header', { class: 'profile-head' }, avatar(p.avatar, 'xl'),
       h('div', { class: 'who' }, h('div', { class: 'row' }, h('h1', {}, p.nickname), p.role !== 'player' && h('span', { class: 'tag live' }, ROLES[p.role])), rank(p.rank, s.calibrating),
         h('span', { class: 'muted small' }, `Member since ${new Date(p.createdAt).toLocaleDateString('en-GB')}`)),
-      h('div', {}, h('div', { class: 'elo' }, p.elo), h('span', { class: 'muted small' }, p.position ? `Elo, #${p.position} in Brazil` : 'Starting Elo')),
+      h('div', {}, h('div', { class: 'elo' }, p.elo), h('span', { class: 'muted small' }, p.position ? `Elo, #${p.position} in South America` : 'Starting Elo')),
       own ? h('a', { class: 'btn', href: '#/settings' }, 'Edit profile') : state.me && action([icon('flag'), 'Report'], () => reportDialog(p.nickname))),
     h('div', { class: 'stats' }, stat('Matches', s.matches), stat('Wins', s.wins), stat('Losses', s.losses), stat('Draws', s.draws), stat('Win rate', s.winRate === null ? null : `${s.winRate}%`), stat('K/D', s.kd?.toLocaleString('en-GB')), stat('MVPs', s.mvps)),
     h('section', {}, sectionHead('Matches', p.rank.next && h('span', { class: 'muted small' }, `${plural(p.rank.next - p.elo, 'point', 'points')} to the next rank`)), matches)) };

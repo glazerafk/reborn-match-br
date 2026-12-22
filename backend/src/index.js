@@ -19,7 +19,7 @@ try {
 }
 mkdirSync(path.dirname(pidFile), { recursive: true });
 writeFileSync(pidFile, String(process.pid));
-console.log(`Reborn Match BR running at http://${config.host}:${port} (Ctrl+C to stop)`);
+console.log(`Reborn Match SA running at http://${config.host}:${port} (Ctrl+C to stop)`);
 if (!['127.0.0.1', '::1', 'localhost'].includes(config.host)) {
   console.warn('WARNING: HOST is not local. The backend is reachable from the network; use a tunnel instead of opening ports.');
 }
