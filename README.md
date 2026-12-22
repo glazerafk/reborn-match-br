@@ -1,6 +1,6 @@
 # Reborn Match BR
 
-Competitive 5v5 matchmaking for the Brazilian CS Reborn community: Elo queue, ready check, map vote, results, ranking, reports, disputes and administration.
+Competitive 5v5 matchmaking for the South American CS Reborn community: Elo queue, ready check, map vote, results, ranking, reports, disputes and administration.
 
 Independent community project, not affiliated with CS Reborn or Valve.
 
